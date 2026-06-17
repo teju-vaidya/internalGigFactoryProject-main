@@ -8,6 +8,8 @@ export const Navbar = ({ role, currentView, onViewChange }) => {
   const [isPhotoOpen, setIsPhotoOpen] = useState(false);
   const [notificationsCount, setNotificationsCount] = useState(3); // Mock live badge count
 
+  const profilePhotoImg = gigfactoryLogo; // Fallback to logo if profile photo not available
+
   return (
     <header className="portal-top-navbar">
       {/* Left Section: Branding Title/Logo */}
@@ -63,7 +65,7 @@ export const Navbar = ({ role, currentView, onViewChange }) => {
               <X size={20} />
             </button>
             <div className="photo-wrapper">
-              <img src={profilePhotoImg} alt="Sarah Johnson Profile Preview" className="large-profile-preview-img" />
+              <img src={profilePhotoImg} alt="Profile Preview" className="large-profile-preview-img" />
             </div>
             <div className="photo-modal-footer">
               <h3>{role === 'admin' ? 'Admin User' : 'Sarah Johnson'}</h3>
